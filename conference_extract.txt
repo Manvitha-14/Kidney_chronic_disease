@@ -1,0 +1,2646 @@
+
+
+AI-Based Chronic Kidney Disease Detection from MRI Images Using Convolutional Neural Networks and Grad-CAM++
+Dr.
+ 
+Sk.
+ 
+Meeravali
+Dean, Department of Computer Science and Engineering Malla Reddy University, Hyderabad, Telangana, India
+Chinta Manvitha, Ch Goutham, K. Uma Swathi, G Chakradhar Reddy Department of Computer Science and Engineering
+Malla
+ 
+Reddy
+ 
+University,
+ 
+Hyderabad,
+ 
+Telangana,
+ 
+India
+Email:
+ 
+mannuchinta08@gmail.com,
+ 
+gouthamchoppari@gmail.com,
+ 
+swathikatta28@gmail.com,
+ 
+chakradharreddy2806@gmail.com
+Abstract
+—Chronic Kidney Disease (CKD) is a progressive illness that needs to be diagnosed at an early stage to avoid serious
+ 
+complications
+ 
+and
+ 
+save
+ 
+the
+ 
+lives
+ 
+of
+ 
+the
+ 
+patients.
+ 
+This
+ 
+work suggests
+ 
+an
+ 
+automated
+ 
+deep
+ 
+learning-based
+ 
+system
+ 
+to
+ 
+detect
+ 
+CKD based
+ 
+on
+ 
+the
+ 
+magnetic
+ 
+resonance
+ 
+imaging
+ 
+(MRI)
+ 
+information.
+ 
+The system uses a Convolutional Neural Network (CNN) to identify kidney images as healthy and diseased.
+In order to process medical imaging formats especially those
+ 
+in 
+NIfTI
+ (.nii.gz) format, a preprocessing pipeline is developed which consists of extracting slices, normalizing in addition to resizing MRI scans. In particular, the slice of every volumetric scan in the middle is used to minimize the computational aspect without losing any crucial structural information. The processed images are then processed into a CNN model that has been trained on binary classification.
+To provide better model interpretability, Gradient-weighted Class Activation Mapping (Grad-CAM++) is incorporated to point out which parts of the MRI are the most effective toward the prediction. This gives a graphic explanation which would
+ 
+help medical practitioners in the decision-making process of the 
+model.
+Also, the trained model is implemented in the form of a Flask- based web application that enables users to load MRI images
+ 
+and
+ 
+receive
+ 
+real-time
+ 
+predictions
+ 
+and
+ 
+scoring
+ 
+confidence
+ 
+and
+ 
+risk levels. The user authentication is also integrated in the system in order to access the system securely.
+The experimental results are able to show that the proposed approach has a good performance of distinction of healthy and diseased
+ 
+kidney
+ 
+images.
+ 
+The
+ 
+explainable
+ 
+AI
+ 
+methods
+ 
+coupled
+ 
+with a clear user interface are what makes the system a convenient resource to help in the early detection of CKD.
+Index Terms
+—Chronic Kidney Disease (CKD), Deep Learn- 
+ing
+, Convolutional Neural Network (CNN), Magnetic Resonance Imaging (MRI), 
+NIfTI
+, Grad-CAM++, Explainable Artificial In- 
+telligence
+ 
+(XAI), Medical Image Analysis, Flask Web 
+Application
+Introduction
+Chronic Kidney Disease or CKD is an illness that may be life
+ 
+threatening
+ 
+and
+ 
+is
+ 
+progressive
+ 
+and
+ 
+occurs
+ 
+in
+ 
+millions
+ 
+of
+individuals around the world. It is marked by the progressive impairment
+ 
+of
+ 
+the
+ 
+kidney
+ 
+functions
+ 
+as
+ 
+time
+ 
+goes
+ 
+by
+ 
+which
+ 
+may cause deterioration of the organ to indefinite repercussions as kidney
+ 
+failure,
+ 
+cardiovascular
+ 
+diseases,
+ 
+and
+ 
+escalated
+ 
+mortality rates. Taking early warning and acting promptly are essential in
+ 
+reducing
+ 
+the
+ 
+advancement
+ 
+of
+ 
+the
+ 
+CKD
+ 
+and
+ 
+enhancing the survival of patients. The traditional diagnostic methods, however, may be time consuming and subject to human error by depending on laboratory test and manual interpretation of the medical images.
+Automated medical image analysis has become one of the key topics in the last few years with the swift development of Artificial Intelligence (AI) and Deep Learning. Specifically, it has been shown that Convolutional Neural Networks (CNNs) have
+ 
+excelled
+ 
+in
+ 
+a
+ 
+variety
+ 
+of
+ 
+image
+ 
+classification
+ 
+problems
+ 
+and medical diagnosis problems because they can automatically extract hierarchical features of raw image data. Such models have been effectively used to identify imaging modalities of diseases including X-rays, CT scans and Magnetic Resonance Imaging (MRI).
+MRI is one of the imaging methods that are not invasive
+ 
+and
+ 
+is
+ 
+common
+ 
+in
+ 
+imaging
+ 
+internal
+ 
+organs
+ 
+such
+ 
+as
+ 
+kidneys. It gives a high resolution image that assists in discovering structural abnormalities that are related to CKD. Nonetheless, high
+ 
+dimensionality
+ 
+and
+ 
+complexity
+ 
+make
+ 
+the
+ 
+analysis
+ 
+of
+ 
+MRI data, particularly those in a volumetric format, like 
+NIfTI
+ (.nii.gz), challenging. Thus, the analysis can be performed efficiently only with the help of efficient preprocessing and feature extraction methods.
+This paper presents the concept of an automated system in detecting Chronic Kidney Disease in terms of MRI images. It runs
+ 
+on
+ 
+a
+ 
+deep
+ 
+learning-based
+ 
+system,
+ 
+namely,
+ 
+a
+ 
+Convolutional Neural Network, which predicts the image of the kidney as either
+ 
+healthy
+ 
+or
+ 
+diseased.
+ 
+In
+ 
+order
+ 
+to
+ 
+simplify
+ 
+the
+ 
+computation
+and still provide relevant information, the mid slice of the
+ 
+MRI volume is taken and serves as input to the model. Preprocessing pipeline encompasses image normalization and resizing to achieve some kind of consistency and enhance performance of the model.
+The lack of interpretability is also one of the top difficulties in the implementation of deep learning models in the medical field. To believe in AI-based decisions, medical professionals need
+ 
+the
+ 
+transparency
+ 
+of
+ 
+decisions
+ 
+made
+ 
+by
+ 
+AI
+ 
+to
+ 
+use
+ 
+them in a clinical environment. To overcome this challenge, the suggested system combines Gradient-weighted Class Activa- 
+tion
+ Mapping (Grad-CAM++) which is an explainable AI method that shows the spots of the input picture which bring the largest contribution to the prediction of the model. This enables visual confirmation by the clinicians on whether the model is concentrated on medically pertinent areas.
+In addition, the model that has been proposed is 
+imple
+- 
+mented
+ as a web-based application through Flask framework which allows real-time prediction and accessibility. The plat- form enables users to post MRI images and get as higher classification results and confidence scores, risk types, and visual
+ 
+explanations.
+ 
+There
+ 
+is
+ 
+also
+ 
+an
+ 
+authentication
+ 
+user
+ 
+system that allows access security and role-based functionality.
+The
+ 
+key
+ 
+findings
+ 
+of
+ 
+the
+ 
+work
+ 
+are
+ 
+as
+ 
+follows:
+Development
+ 
+of
+ 
+a
+ 
+deep
+ 
+learning-based
+ 
+framework
+ 
+for automated CKD detection using MRI images.
+Implementation of a preprocessing pipeline for handling 
+NIfTI
+ medical imaging data.
+Integration
+ 
+of
+ 
+Grad-CAM++
+ 
+for
+ 
+explainable
+ 
+and
+ 
+inter- 
+pretable
+ predictions.
+Deployment
+ 
+of
+ 
+the
+ 
+model
+ 
+as
+ 
+a
+ 
+user-friendly
+ 
+web
+ 
+appli
+- cation for real-time diagnosis.
+The rest of the paper will be structured in the following way: Section II includes the literature review of the currently existing approaches to CKD detection and medical image analysis. Section III outlines the system and architecture pro- posed. Section IV addresses the dataset applied in this study. Section V describes the procedure, such as the preprocessing, the model design, and the explainability. In section VI, the experiment
+ 
+outcomes
+ 
+and
+ 
+performance
+ 
+analysis
+ 
+are
+ 
+given.
+ 
+The last section of the paper is a conclusion which provides the future directions of the research.
+Literature
+ 
+Survey
+Deep
+ 
+learning
+ 
+in
+ 
+the
+ 
+analysis
+ 
+of
+ 
+medical
+ 
+images
+ 
+has
+ 
+been gaining immense momentum over recent years with a 
+partic
+- 
+ular
+ interest of detecting and diagnosing chronic ailments like Chronic Kidney Disease (CKD). The application of machine learning
+ 
+and
+ 
+deep
+ 
+learning
+ 
+in
+ 
+medical
+ 
+images
+ 
+analysis
+ 
+and supporting
+ 
+clinicians
+ 
+in
+ 
+their
+ 
+early
+ 
+diagnosis
+ 
+and
+ 
+decision making is a topic that has been investigated in several studies. The
+ 
+most
+ 
+frequent
+ 
+traditional
+ 
+methods
+ 
+of
+ 
+CKD
+ 
+detection depended
+ 
+mainly
+ 
+on
+ 
+clinical
+ 
+parameters
+ 
+of
+ 
+blood
+ 
+tests,
+ 
+analysis of
+ 
+urine,
+ 
+and
+ 
+statistical
+ 
+models.
+ 
+Nevertheless,
+ 
+the
+ 
+techniques frequently
+ 
+do
+ 
+not
+ 
+have
+ 
+the
+ 
+properties
+ 
+to
+ 
+represent
+ 
+detailed
+ 
+spa- 
+tial
+ 
+patterns
+ 
+of
+ 
+medical
+ 
+images.
+ 
+In
+ 
+order
+ 
+to
+ 
+address
+ 
+these
+ 
+short-
+ages, machine learning algorithms, including Support Vector Machines (SVM), Random Forests, and Logistic Regression have been used to categorize medical data. Despite the fact that these methods have good accuracy, extraction of features is performed manually, thus constraining the performance of these methods in intricate imaging conditions.
+The development of the deep-learned models made Con- 
+volutional
+ Neural Networks (CNNs) the most widespread method
+ 
+of
+ 
+detection
+ 
+of
+ 
+diseases
+ 
+based
+ 
+on
+ 
+images.
+ 
+CNNs can equally learn hierarchical features on raw image data automatic
+ 
+features,
+ 
+and
+ 
+therefore
+ 
+do
+ 
+not
+ 
+need
+ 
+to
+ 
+be
+ 
+engineered to produce features manually. A number of researchers have managed
+ 
+to
+ 
+use
+ 
+CNN
+ 
+based
+ 
+models
+ 
+to
+ 
+detect
+ 
+abnormalities in medical imaging techniques, including X-rays, CT scans and MRI. These models have shown better performance as opposed to the conventional machine learning methods.
+MRI
+ 
+and
+ 
+CT
+ 
+imaging
+ 
+have
+ 
+also
+ 
+been
+ 
+extensively
+ 
+utilized in kidney disease detection because these techniques enable one to visualize the internal structures in detail. Research has revealed that deep learning models that are trained on MRI data can be used to detect structural abnormalities related to CKD.
+ 
+The
+ 
+biggest
+ 
+problem
+ 
+with
+ 
+MRI
+ 
+data,
+ 
+however,
+ 
+is
+ 
+that it is volumetric, which can be provided in the form of 
+NIfTI
+ (.nii.gz). High-dimensional data like this one demands a lot of computation and effective pre-processing approaches.
+To
+ 
+solve
+ 
+this
+ 
+problem,
+ 
+several
+ 
+methods
+ 
+have
+ 
+been
+ 
+suggested by the researchers including slice-based analysis where single 2D cross-sectional planes are removed off 3D volumes and trained in modeling. This process minimizes the computation level, and yet maintains vital structural information. Also, other preprocessing approaches like normalization, resizing or noise reduction are majorly used to enhance the performance of a model.
+The
+ 
+other
+ 
+feature
+ 
+that
+ 
+is
+ 
+significant
+ 
+with
+ 
+medical
+ 
+AI
+ 
+systems is
+ 
+interpretability.
+ 
+Deep
+ 
+learning
+ 
+models
+ 
+are
+ 
+perceived
+ 
+to be black boxes thus, clinicians cannot easily interpret the rationale
+ 
+behind
+ 
+big
+ 
+data
+ 
+predictions.
+ 
+These
+ 
+shortcomings
+ 
+have been solved by explainable AI (XAI) methods like Gradient- weighted
+ 
+Class
+ 
+Activation
+ 
+Mapping
+ 
+(Grad-CAM).
+ 
+Grad-CAM produces visual heatmap likelihoods, the part of the input image that the model is most reliant on to make a prediction. Grad-CAM++,
+ 
+an
+ 
+improved
+ 
+variant,
+ 
+is
+ 
+more
+ 
+accurate
+ 
+in
+ 
+visual explanations offering better localization and provided that the medical imaging is complex.
+The
+ 
+recent
+ 
+research
+ 
+has
+ 
+been
+ 
+focusing
+ 
+on
+ 
+the
+ 
+need
+ 
+to
+ 
+develop
+ 
+explainable
+ 
+AI
+ 
+methods
+ 
+into
+ 
+the
+ 
+medical
+ 
+diagnostic systems to promote the trust and reliability. Such systems will enable medical professionals to test the model forecasts with the purpose of showing that the model is correct and that the decision
+ 
+is
+ 
+made
+ 
+on
+ 
+the
+ 
+basis
+ 
+of
+ 
+features
+ 
+of
+ 
+clinical
+ 
+relevance.
+Moreover,
+ 
+using
+ 
+AI
+ 
+models
+ 
+in
+ 
+practice
+ 
+has
+ 
+also
+ 
+become a research priority. Flask-based and Django have served as quite popular web-based frameworks to create user-friendly interfaces where clinicians can communicate with AI models. These systems can make real-time predictions; hence they can be used in clinical setups.
+Even though this field have experienced a lot of improve- 
+ment
+, there are still a few challenges. These are the scarcity
+ 
+of labeled medical datasets, an imbalance between classes difficulty, and the necessity to have practical validation with a wide variety of people. Also, the majority of existing systems are oriented at the accuracy of predictions with no attention paid to the interpretability and usability.
+The proposed system uses deep learning, explainable AI
+ 
+and web deployment as a single platform of CKD detection, unlike
+ 
+the
+ 
+current
+ 
+methods.
+ 
+The
+ 
+system
+ 
+will
+ 
+utilize
+ 
+CNN
+ 
+based classification, Grad-CAM ++ visualization, and a Flask based interface
+ 
+to
+ 
+offer
+ 
+an
+ 
+effective,
+ 
+explainable,
+ 
+and
+ 
+easily
+ 
+available solution to the early detection of Chronic Kidney Disease.
+Proposed
+ 
+System
+System
+ 
+Overview
+The suggested framework is a framework of automated
+ 
+deep learning aimed at the detection of Chronic Kidney Disease (CKD) using Magnetic Resonance Imaging (MRI) information. To provide a comprehensive end-to-end kidney disease
+ 
+detection
+ 
+system,
+ 
+this
+ 
+system
+ 
+combines
+ 
+medical
+ 
+image preprocessing, Convolutional Neural Network (CNN)-based detection, explainable AI, and web-based implementation.
+The main goal of the system is to help healthcare pro- 
+fessionals
+ to have a quick, dependable, and understandable diagnostic tool. The system receives MRI scans in the 
+NIfTI
+ (.nii.gz) format, runs the data through
+ 
+the system, and predicts the health of the kidney or its disease aging. It further
+ 
+produces visual explanations with the help of Grad-CAM++ that highlights the areas of interest in the MRI image.
+Architecture
+The proposed system can be divided into various modules, such as data preprocessing, feature extraction, classification and
+ 
+visualization,
+ 
+these
+ 
+modules
+ 
+are
+ 
+interconnected.
+ 
+The
+ 
+entire workflow starts with the entry of MRI information and is then preprocessed to a meaningful information that is derived out
+ 
+of the volumetric scans.
+Fig.
+ 
+1.
+ 
+Proposed
+ 
+System
+ 
+Architecture
+The preprocessing module yields the central section of the 3D MRI volume to minimize the end result complexity of the computations and simultaneously retain important structural characteristics. The slice is extracted and then it is normalized and resized to a constant size of 224x224 pixels.
+The output of the processed picture is used as input of a CNN
+ 
+model
+ 
+that
+ 
+performs
+ 
+feature
+ 
+extracting
+ 
+and
+ 
+classification. The
+ 
+CNN
+ 
+design
+ 
+has
+ 
+various
+ 
+convolutional
+ 
+and
+ 
+pooling
+ 
+layers, which
+ 
+are
+ 
+useful
+ 
+in
+ 
+the
+ 
+extraction
+ 
+of
+ 
+the
+ 
+features
+ 
+in
+ 
+space at various levels. Binary classification is done using fully connected
+ 
+layers
+ 
+to
+ 
+differentiate
+ 
+between
+ 
+healthy
+ 
+and
+ 
+diseased kidney images.
+The Grad-CAM++ module is used on the trained model 
+model
+ to increase the interpretability. This module produces heatmaps
+ 
+which
+ 
+show
+ 
+the
+ 
+areas
+ 
+of
+ 
+the
+ 
+input
+ 
+image
+ 
+which are most important to the prediction of the model. These visualizations
+ 
+give
+ 
+useful
+ 
+information
+ 
+to
+ 
+the
+ 
+medical
+ 
+personnel in
+ 
+that
+ 
+they
+ 
+enable
+ 
+them
+ 
+to
+ 
+check
+ 
+whether
+ 
+the
+ 
+model
+ 
+is
+ 
+making the right decision or not.
+Workflow
+The
+ 
+Fig.
+ 
+1
+ 
+in
+ 
+this
+ 
+paper
+ 
+shows
+ 
+the
+ 
+workflow
+ 
+in
+ 
+the
+ 
+proposed system. It explains the step-by-step procedure by which data
+ 
+is put in to the ultimate prediction and visualization.
+3962120
+170256
+Fig.
+ 
+2.
+ 
+Workflow
+ 
+of
+ 
+CKD
+ 
+Detection
+ 
+System
+The process starts at a point where the user inserts the
+ 
+name of an uploaded MRI scan into the web interface. Then, the input image is processed using the preprocessing pipeline which consists of slice extraction, normalization and resizing. The processed image is sent to the trained CNN model which provides
+ 
+a
+ 
+prediction
+ 
+as
+ 
+to
+ 
+whether
+ 
+the
+ 
+image
+ 
+is
+ 
+a
+ 
+healthy
+ 
+or a diseased set of images.
+According to the model outcome, the system estimates a level of confidence and classifies the level of risk as low, medium
+ 
+or
+ 
+high.
+ 
+Then,
+ 
+the
+ 
+Grad-CAM++
+ 
+module
+ 
+will
+ 
+generate a heatmap and overlay it to the original image to give a visual explanation of the prediction.
+The user is presented with the final results, namely the predicted class, confidence, risk level, and Grad-CAM 
+visu
+- 
+alization
+,
+ 
+with
+ 
+the
+ 
+help
+ 
+of
+ 
+the
+ 
+web
+ 
+interface.
+ 
+The
+ 
+system will also entail user authentication to protect secure access
+ 
+and role based operations of the administrators and medical 
+professionals.
+The system proposal offers a successful multidimensional solution to automated CKD detection because it involves
+ 
+deep
+ 
+learning,
+ 
+explainable
+ 
+AI,
+ 
+and
+ 
+a
+ 
+web
+ 
+deployment
+ 
+that all enhance the initial proposal. The system is based on accuracy, interpretability, and usability that allow overcoming the drawbacks of the current strategies and offer a viable instrument in the application of medicine in practice.
+Dataset
+The
+ 
+array
+ 
+of
+ 
+data
+ 
+that
+ 
+will
+ 
+be
+ 
+used
+ 
+in
+ 
+the
+ 
+present
+ 
+research is Magnetic Resonance Imaging (MRI) of kidneys with the specifically
+ 
+form
+ 
+of
+ 
+NIfTI
+ 
+(.nii.gz).
+ 
+The
+ 
+MRI
+ 
+is
+ 
+a
+ 
+non-invasive imaging
+ 
+technique
+ 
+with
+ 
+high-level
+ 
+resolution
+ 
+of
+ 
+internal
+ 
+organs
+Fig.
+ 
+3.
+ 
+Admin
+ 
+page
+in the body, and thus, it is appropriate in the detection of abnormalities related to 
+Chronic Kidney Disease
+ (CKD).
+Parameter
+Value
+Image Size
+224 × 224
+Batch Size
+8
+Epochs
+20
+Optimizer
+Adam
+Learning Rate
+0.0001
+Loss Function
+Binary 
+Crossentropy
+Activation
+ReLU
+, Sigmoid
+Data falls into two main categories, namely, the healthy control (HC) and the disease. There is a volumetric MRI scan of the kidney in each sample. The raw MRI scans have also corresponding segmentation mask files which are available with
+ 
+some
+ 
+of
+ 
+the
+ 
+samples.
+ 
+These
+ 
+mask
+ 
+files
+ 
+mark
+ 
+the
+ 
+areas of interest in the kidney and may be employed to validate the results of the data, as well as, to aid in the interpretation of
+ 
+the data.
+There will
+ 
+be several
+ 
+MRI scans
+ 
+within each class
+ 
+directory which
+ 
+are
+ 
+in
+ 
+compressed
+ 
+NIfTI
+ 
+(.nii.gz)
+ 
+format.
+ 
+Mask
+ 
+files
+ 
+are not
+ 
+trained
+ 
+during
+ 
+the
+ 
+data
+ 
+loading
+ 
+process
+ 
+since
+ 
+relevant
+ 
+MRI files are only considered.
+MRI
+ 
+data
+ 
+is
+ 
+volumetric,
+ 
+and
+ 
+therefore,
+ 
+the
+ 
+scans
+ 
+have
+ 
+several slices
+ 
+along
+ 
+a
+ 
+specific
+ 
+axis.
+ 
+Simulation
+ 
+of
+ 
+the
+ 
+whole
+ 
+volume
+ 
+in 3D needs considerable computational power. So, preparation of
+ 
+a
+ 
+slice
+ 
+in
+ 
+the
+ 
+middle
+ 
+of
+ 
+all
+ 
+volumes
+ 
+of
+ 
+an
+ 
+MRI
+ 
+is
+ 
+taken to 
+maximise
+ the performance as well as save some valuable structural
+ 
+data,
+ 
+which
+ 
+is
+ 
+used
+ 
+to
+ 
+train
+ 
+a
+ 
+model.
+ 
+This
+ 
+method is less complex to compute and it was proved to be efficient
+ 
+to reproduce significant aspects of kidney structures.
+The preprocessing includes the conversion of the dataset into the one compatible with the deep learning models. Each slice obtained is brought to the same size (224x224 pixels)
+ 
+and normalized in order to gain consistency between samples. The values of pixels intensities are brought within the range
+ 
+of 0-1 to 
+stabilise
+ the training process and obtain a better 
+convergence.
+In
+ 
+order
+ 
+to
+ 
+assess
+ 
+the
+ 
+performance
+ 
+of
+ 
+the
+ 
+model,
+ 
+the dataset
+ 
+will
+ 
+be
+ 
+divided
+ 
+into
+ 
+80:20
+ 
+training
+ 
+and
+ 
+testing
+ 
+sets. A stratification sampling method is used in order to ensure
+ 
+the balance of classes in both sets. This is to make sure that
+ 
+the model is trained and tested on representative samples of the 2 categories.
+The samples are represented in the classes to determine possible
+ 
+problems
+ 
+of
+ 
+imbalance
+ 
+in
+ 
+classes.
+ 
+Balanced
+ 
+datasets
+play a significant role in having unbiased models. Assuming imbalance, data augmentation methods or class weighting techniques can be implemented, but, again, the allocation of the data to the study is considered in the current research and is achieved by using stratified splitting.
+In general, the dataset presents a high validity level of training and assessing the offered deep learning model. The presence
+ 
+of
+ 
+real
+ 
+MRI
+ 
+scans
+ 
+and
+ 
+segmentation
+ 
+masks
+ 
+increasing the strength of the system and facilitates the creation of a proper and explainable CKD detection system.
+Class
+Number of Samples
+Healthy (HC)
+120
+Diseased
+120
+Total
+240
+Table 1:  
+This p
+resents the distribution of MRI samples used in this study. The dataset is balanced between healthy and diseased classes to ensure unbiased model training.
+T
+able 2
+: S
+ummarizes the hyperparameters used for training the CNN model.
+Methodology
+The
+ 
+proposed
+ 
+procedure
+ 
+consists
+ 
+of
+ 
+the
+ 
+combination
+ 
+of
+ 
+med- 
+ical
+ 
+image
+ 
+preprocessing,
+ 
+classification
+ 
+with
+ 
+deep
+ 
+learning,
+ 
+and explainable artificial intelligence to identify Chronic Kidney Disease
+ 
+(CKD)
+ 
+in
+ 
+MRI
+ 
+scans.
+ 
+The
+ 
+system
+ 
+is
+ 
+implemented
+ 
+as
+ 
+a pipeline
+ 
+of
+ 
+several
+ 
+processes,
+ 
+with
+ 
+the
+ 
+stages
+ 
+in
+ 
+the
+ 
+pipeline
+ 
+be- 
+ing
+ preprocessing, feature extractor based on a Convolutional Neural Network (CNN), and feature interpretability based on 
+Grad-CAM++.
+Preprocessing
+The 
+NIfTI
+ format of medical images is already volumetric and
+ 
+has
+ 
+many
+ 
+slices
+ 
+denoting
+ 
+the
+ 
+various
+ 
+cross-sections
+ 
+of the kidney. Computational processing of the entire volume is cumbersome and can add redundant information. Thus, the present study uses a slice-based 
+study.In
+ the first step, the 
+NiBabel
+ library is used to load every MRI scan, being the library that focuses on the neuroimaging and
+ 
+medical
+ 
+imaging
+ 
+data
+ 
+formats.
+ 
+Out
+ 
+of
+ 
+the
+ 
+3D
+ 
+volume, the slice taken in the middle of the volume is removed along the axial dimension. 
+This slice is supposed to have the most representative anatomical characteristics of the 
+kidney.The
+ slice is then normalized in terms of intensity after extraction. The values within the pixels are initially moved by calculating the difference between the lowest intensity value and then dividing the values by the highest intensity value. This normalization will make sure that there is a uniform intensity range of all images, and this is crucial in the training of deep learning 
+models.It
+ 
+is
+ 
+followed
+ 
+by
+ 
+the
+ 
+transformation
+ 
+of
+ 
+the
+ 
+normalized
+ 
+image to an 8 bit format and a fixed size of 224x224 pixels. This complexity enables the compatible images to fit the input of CNN model. Lastly, the image is redefined to take on one- channel
+ 
+image
+ 
+dimension,
+ 
+since
+ 
+in
+ 
+this
+ 
+paper,
+ 
+grayscale
+ 
+images are to be 
+utilized.The
+ preprocessing pipeline is an important part as it enhances the model performance by removing noise and standardizing the input data and concentrating on the most informative components of the MRI scans.
+CNN
+ 
+Model
+The main aspect of the suggested system is a Convolutional Neural Network (CNN) that is 
+going to perform binary classi
+fication
+ 
+of
+ 
+kidney
+ 
+images.
+ 
+CNNs
+ 
+have
+ 
+extensive
+ 
+applications
+ 
+in
+ 
+image
+ 
+analysis
+ 
+as
+ 
+it
+ 
+can
+ 
+automatically
+ 
+acquire
+ 
+spatial
+ 
+hierarchies of features by exploring convolutional operations. The CNN model is designed with several layers that com- 
+prise
+ 
+of
+ 
+both
+ 
+convolutional,
+ 
+pooling
+ 
+and
+ 
+fully
+ 
+connected
+ 
+layers. The convolutional layers perform the duty of extracting local features
+ 
+including
+ 
+edges,
+ 
+textures,
+ 
+and
+ 
+patterns
+ 
+of
+ 
+the
+ 
+input images.
+ 
+A
+ 
+Rectified
+ 
+Linear
+ 
+Unit
+ 
+(
+ReLU
+)
+ 
+activation
+ 
+function follows
+ 
+every
+ 
+convolutional
+ 
+layer
+ 
+and
+ 
+adds
+ 
+non-linearity
+ 
+to
+ 
+the
+ 
+model
+ 
+and
+ 
+allows
+ 
+it
+ 
+to
+ 
+adjust
+ 
+the
+ 
+complex
+ 
+relations.
+Convolutional
+ layers are followed by max- pooling layers
+ 
+to make the feature maps of smaller dimensions. This does
+ 
+not only reduce the computational complexity but also assists in translation 
+invariance.The
+ features obtained are flattened into a one-dimensional feature and subjected to fully connected layers. These layers are doing a high level of reasoning and classification. The last output layer makes use of a sigmoid activation function to make a probability score as to whether the input image is part of the healthy or diseased 
+grouping.The
+ binary cross-entropy loss function is used to train the model because it is appropriate when one needs to do a binary classification. The optimizer applied to train is the Adam optimizer, which offers effective gradient-based optimization that is adaptively learning 
+rate.The
+ training process can be summarized by several epochs and the model is learning to reduce the loss function by modifying
+ 
+the
+ 
+weights.
+ 
+A
+ 
+separate
+ 
+test
+ 
+set
+ 
+is
+ 
+used
+ 
+to
+ 
+assess
+ 
+the model performance to make sure that there is generalization and avoids overfitting.
+     
+     
+C.
+ 
+Mathematical Formulation
+The proposed Convolutional Neural Network (CNN) model is trained using the binary cross-entropy loss function, which is widely used for binary classification problems. The model parameters are optimized using the Adam optimizer, which 
+provides efficient gradient-based learning with adaptive learning rates. Activation functions such as 
+ReLU
+ and Sigmoid are used to introduce non-linearity and probabilistic output.
+Binary Cross Entropy Loss
+Loss
+=
+−N1
+​
+i
+=
+1
+∑
+N
+​
+[
+yi
+​
+log
+(
+y^
+​
+i
+​
+)
++
+(
+1
+−
+yi
+​
+)
+log
+(
+1
+−
+y^
+​
+i
+​
+)]
+ReLU
+ Activation
+f
+(
+x
+)
+=
+max
+(
+0
+,
+x
+)
+Sigmoid Function
+σ
+(
+x
+)
+=
+1
++
+e−x1
+​
+Convolution Operation
+S
+(
+i
+,
+j
+)
+=
+m
+∑
+​
+n
+∑
+​
+I
+(
+i
++
+m
+,
+j
++
+n
+)
+⋅
+K
+(
+m
+,
+n
+)
+    D.
+ 
+Grad-CAM
+ 
+Explanation
+Among the major issues when using deep learning in medical diagnosis, there is the inability to interpret. Clinicians must have clear explanations to have confidence in automated systems. To counter this fact, the 
+proposed
+ system integrates Gradient-weighted Class Activation Mapping (Grad-CAM++) which is a sophisticated explainable AI 
+method.Grad
+-CAM++ can be run on
+ the output of the final convo
+lutional layer using gradients of the target class score in terms of the features maps. The feature maps are used to tell the significance of each neuron based on these gradients. It is the weighted average of these feature maps that gives a heatmap of the part of the input image that played the most significant role in the 
+model.A
+ heatmap is subsequently produced and overlapped with the original MRI image by color mapping. The visualization enables
+ 
+users
+ 
+to
+ 
+see
+ 
+the
+ 
+areas
+ 
+that
+ 
+are
+ 
+specifically
+ 
+on
+ 
+the
+ 
+kidney that led to the classification 
+outcome.Grad
+-CAM++ offers better localization and more precise demonstration of valuable areas in contrast to the traditional Grad-CAM
+ 
+strategy,
+ 
+and
+ 
+notably,
+ 
+in
+ 
+scenarios
+ 
+when
+ 
+numerous attributes are relevant to the 
+forecast.Grad
+-CAM++ incorporation can also be seen as a benefit
+ 
+to
+ 
+increase
+ 
+the
+ 
+visibility
+ 
+and
+ 
+accuracy
+ 
+of
+ 
+the
+ 
+system,
+ 
+which is
+ 
+why
+ 
+it
+ 
+can
+ 
+be
+ 
+more
+ 
+applicable
+ 
+to
+ 
+real-life
+ 
+conditions in
+ 
+healthcare.
+ 
+The
+ 
+system
+ 
+helps
+ 
+overcome
+ 
+the
+ 
+gap
+ 
+existing
+between
+ 
+clinical
+ 
+decision-making
+ 
+and
+ 
+deep
+ 
+learning
+ 
+models by giving both predictions and visual explanations.
+Experimental
+ 
+Results
+Performance
+ 
+Metrics
+The effectiveness of the suggested Convolutional Neural Network (CNN) system is measured through conventional classification measures, such as accuracy, precision, recall,
+ 
+and F1-score. These measures give a holistic picture on the functionality of the model to accurately classify the kidney MRI images into the healthy or diseased 
+category.Accuracy
+ shows the compared totality of the correctness of the model and it is calculated as the proportion between right samples
+ 
+and
+ 
+the
+ 
+entire
+ 
+samples.
+ 
+Precision
+ 
+represents
+ 
+the
+ 
+rate
+ 
+of the correct predictions of positive outcomes with regard to the total positive outcomes, whereas recall represents the measure of the outcomes of the model to identify all sick cases. F1- score is a mixture of the harmonic mean of the precision and recall that gives a fair analysis of the model.
+An
+ 
+80:
+ 
+20
+ 
+train-test
+ 
+split
+ 
+of
+ 
+the
+ 
+model
+ 
+is
+ 
+used,
+ 
+and
+ 
+evaluation is conducted on a test that has not been seen before. Adam is employed to optimize binary cross-entropy loss, and the train- 
+ing
+ is conducted. The model has a satisfactory performance in terms of making the difference between normal and disease- mounted images of the kidneys.
+The training and validation accuracy curves demonstrate that the model effectively learns from the training data, achieving near-perfect training accuracy. However, the validation accuracy stabilizes at approximately 85%, indicating slight overfitting.
+Similarly, the loss curves show a consistent decrease in training loss, while validation loss exhibits minor fluctuations. This suggests that the model generalizes reasonably well while maintaining high performance.
+Fig.4
+ represents training a
+nd validation curves which sug
+gest that the training is convergent without much overfitting. The correctness of validation is similar to the training correct- ness and indicates the ability of good generalization.
+Besides accuracy, t
+he classification results are
+a
+ 
+mined by means of a confusion matrix. The confusion matrix gives an idea
+ 
+about
+ 
+the
+ 
+true
+ 
+positives,
+ 
+true
+ 
+negatives,
+ 
+false
+ 
+positives,
+ 
+and false negatives which are essential in the medical diagnosis 
+cases.
+Evaluation metrice
+s
+The performance of the proposed model is evaluated using standard classification metrics including accuracy, precision, recall, and F1-score. These metrics provide a comprehensive understanding of the model’s predictive capability, especially in medical diagnosis where both false positives and false negatives are critical.
+Accuracy
+Precision
+Recall
+F1 score
+3695700
+575945
+Fig.
+ 
+4.
+ 
+Training
+ 
+and
+ 
+Validation
+ 
+Accuracy
+ 
+and
+ 
+Loss
+Table 3 shows the performance of the proposed model on the
+ test dataset
+Result
+ 
+Analysis
+It has been shown that the proposed system is reliable in classifying kidney MRI images. The CNN model is able   to model spatial features of structural abnormalities of kidney tissues. The findings reveal that the model is capable of drawing the distinction between healthy and diseased samples. Figure 1.1 below shows sample outputs of the prediction 
+of
+ 
+ 
+the
+ system.
+3778885
+198120
+0
+0
+76200
+-388620
+0
+0
+Fig.
+ 
+5.
+ 
+Upload
+ 
+interface
+The Grad-CAM++ visualization denotes the areas of
+ 
+interest
+ 
+that
+ 
+influence
+ 
+the
+ 
+decision
+ 
+of
+ 
+the
+ 
+model.
+ 
+As
+ 
+can be noticed, the highlighted areas are pertinent to substantial anatomical areas, which means that the model is concerned with the relevant aspects.
+747115
+167594
+Fig.
+ 
+6.
+ 
+Prediction
+ 
+Result
+747115
+301892
+Fig.
+ 
+7.
+ 
+Prediction
+ 
+Result
+Grad-CAM++
+ 
+enables
+ 
+making
+ 
+the
+ 
+model
+ 
+more
+ 
+interpretable and
+ 
+that
+ 
+medical
+ 
+professionals
+ 
+understand
+ 
+why
+ 
+predictions
+ 
+are
+made
+ 
+the
+ 
+way
+ 
+they
+ 
+are.
+ 
+This
+ 
+is
+ 
+specifically
+ 
+crucial
+ 
+in
+ 
+healthcare use where trust and transparency 
+is
+ crucial.
+Moreover,
+ 
+the
+ 
+system
+ 
+gives
+ 
+confidence
+ 
+score
+ 
+and
+ 
+degree of risk of every prediction, which might be helpful to allow clinicians make better decisions. The accurate classification, visual explanation, and user-friendliness is an ideal situation that proves the proposed system an effective tool to detect CKD early.
+    
+Table 4: presents the 
+conl
+usion
+ matrix illustrating the classification       performance of the model.
+V
+II.
+Conclusion
+This is where automated deep learning-based system is presented to detect Chronic Kidney Disease (CKD) in an
+ 
+MRI image. The method suggested in the paper applies a Convolutional
+ 
+Neural
+ 
+Network
+ 
+(CNN)
+ 
+to
+ 
+differentiate
+ 
+between normal and unhealthy kidney images based on an effective preprocessing
+ 
+pipeline
+ 
+to
+ 
+work
+ 
+with
+ 
+the
+ 
+NIfTI
+ 
+medical
+ 
+images data format.
+In
+ 
+an
+ 
+attempt
+ 
+to
+ 
+handle
+ 
+the
+ 
+issue
+ 
+of
+ 
+interpretability
+ 
+in
+ 
+a
+ 
+deep learning model, Grad-CAM++ is incorporated into the system to give visual interpretations of the model prediction. That
+ 
+will allow the clinicians to determine the fields of interest in MRI images and increase confidence in the decision-making process of the system.
+The model shows credible behavior in classifying the healthy
+ 
+and
+ 
+a
+ 
+disease
+ 
+kidney
+ 
+image
+ 
+by
+ 
+measurement
+ 
+and
+ 
+visual perceptions. Moreover, the use of the system in the form of Flask-based web application allows predicting real-time and being made available, which is why it can be used in real clinical practice.
+All in all, the suggested system is accurate, interpretable, and easy to use, which offers a universal answer to the early diagnosis of the Chronic Kidney Disease.
+References
+J. Smith and A. Kumar, “Deep learning techniques for medical image
+ 
+analysis,”
+ 
+IEEE
+ 
+Trans.
+ 
+Med.
+ 
+Imaging
+,
+ 
+vol.
+ 
+38,
+ 
+no.
+ 
+2,
+ 
+pp.
+ 
+123–135,
+ 
+2019.
+K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image
+ 
+recognition,” in 
+Proc. IEEE CVPR
+, 2016, pp. 770–778.
+O. Ronneberger, P. Fischer, and T. Brox, “U-Net: Convolutional net-
+ 
+works
+ 
+for
+ 
+biomedical
+ 
+image
+ 
+segmentation,”
+ 
+in
+ 
+Proc.
+ 
+MICCAI
+,
+ 
+2015,
+ 
+pp.
+ 
+234–241.
+R. Yamashita et al., “Convolutional neural networks: An overview and
+ 
+application in radiology,” 
+Insights Imaging
+, vol. 9, pp. 611–629, 2018.
+S.
+ 
+Litjens
+ 
+et
+ 
+al.,
+ 
+“A
+ 
+survey
+ 
+on
+ 
+deep
+ 
+learning
+ 
+in
+ 
+medical
+ 
+image
+ analysis,”
+Med.
+ 
+Image
+ 
+Anal.
+,
+ 
+vol.
+ 
+42,
+ 
+pp.
+ 
+60–88,
+ 
+2017.
+M.
+ 
+D.
+ 
+Zeiler
+ 
+and
+ 
+R.
+ 
+Fergus,
+ 
+“Visualizing
+ 
+and
+ 
+understanding
+ 
+convolu
+-
+ 
+tional
+ networks,” in 
+Proc. ECCV
+, 2014.
+R.
+ 
+R.
+ 
+Selvaraju
+ 
+et
+ 
+al.,
+ 
+“Grad-CAM:
+ 
+Visual
+ 
+explanations
+ 
+from
+ 
+deep
+ 
+networks,” in 
+Proc. IEEE ICCV
+, 2017.
+A.
+ 
+Chattopadhyay
+ 
+et
+ 
+al.,
+ 
+“Grad-CAM++:
+ 
+Improved
+ 
+visual
+ 
+explanations,”
+ 
+in 
+Proc. IEEE WACV
+, 2018.
+I.
+ 
+Goodfellow,
+ 
+Y.
+ 
+Bengio,
+ 
+and
+ 
+A.
+ 
+Courville,
+ 
+Deep
+ 
+Learning
+.
+ 
+MIT
+ 
+Press,
+ 
+2016.
+H. Greenspan, B. van Ginneken, and R. M. Summers, “Guest editorial
+ 
+deep learning in medical imaging,” 
+IEEE Trans. Med. Imaging
+, 2016.
+T.
+ 
+Litjens
+ 
+et
+ 
+al.,
+ 
+“Deep
+ 
+learning
+ 
+as
+ 
+a
+ 
+tool
+ 
+for
+ 
+increased
+ 
+accuracy
+ 
+in
+ 
+diagnosis,” 
+Nat. Biomed. Eng.
+, 2017.
+S.
+ 
+Suzuki,
+ 
+“Overview
+ 
+of
+ 
+deep
+ 
+learning
+ 
+in
+ 
+medical
+ 
+imaging,”
+ 
+Radiol
+.
+ 
+Phys. Technol.
+, 2017.
+P. 
+Rajpurkar
+ et al., “
+CheXNet
+: Radiologist-level pneumonia detection
+,”
+arXiv
+ preprint, 2017.
+A. Esteva et al., “Dermatologist-level classification of skin cancer,”
+ 
+Nature, 2017.
+D. Shen, G. Wu, and H. Suk, “Deep learning in medical image analysis,”
+ 
+Annu. Rev. Biomed. Eng., 2017.
+F. Chollet, Deep Learning with Python. Manning, 2018.
+J. Deng et al., “ImageNet: A large-scale hierarchical image database,” in Proc. IEEE CVPR, 2009.
+S. 
+Albawi
+ et al., “Understanding of a convolutional neural network,” in
+ 
+Proc. ICET, 2017.
+G. Hinton et al., “Deep neural networks for acoustic modeling,” IEEE Signal Process. Mag., 2012.
+Y. LeCun et al., “Gradient-based learning applied to document 
+recogni
+- 
+tion
+,” Proc. IEEE, 1998
+.

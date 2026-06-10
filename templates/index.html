@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg">
+
+<!-- Navbar -->
+<div class="navbar">
+    <h3>💙 CKD Clinical Dashboard</h3>
+    <div>
+        {{ current_user.username }}
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- Main Card -->
+<div class="glass-card big">
+
+    <h2>Kidney MRI Analysis</h2>
+    <p>AI-powered diagnosis system</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-list">
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <label for="file-upload" class="file-picker">Choose MRI File</label>
+        <input
+            id="file-upload"
+            type="file"
+            name="file"
+            accept=".nii,.nii.gz,.png,.jpg,.jpeg"
+            required
+        >
+        <p id="selected-file" class="file-status">No file chosen</p>
+        <button>Analyze</button>
+    </form>
+
+</div>
+<a href="/logout">Logout</a> 
+
+<script>
+    const fileInput = document.getElementById("file-upload");
+    const selectedFile = document.getElementById("selected-file");
+
+    fileInput.addEventListener("change", function () {
+        if (fileInput.files.length > 0) {
+            selectedFile.textContent = fileInput.files[0].name;
+        } else {
+            selectedFile.textContent = "No file chosen";
+        }
+    });
+</script>
+
+</body>
+</html>

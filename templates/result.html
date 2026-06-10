@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #1f4037, #99f2c8);
+            color: white;
+            text-align: center;
+            padding-top: 30px;
+            font-family: Arial;
+        }
+
+        img {
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+
+        .box {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px auto;
+            width: fit-content;
+        }
+
+        .confidence {
+            color: orange;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .risk-high {
+            color: red;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .risk-medium {
+            color: yellow;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .risk-low {
+            color: lightgreen;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .explanation {
+            color: lightblue;
+            font-size: 16px;
+        }
+
+        .insight {
+            color: lightgreen;
+            font-size: 16px;
+        }
+
+        .result-text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .healthy {
+            color: #7dff9b;
+        }
+
+        .disease {
+            color: #ff5b5b;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Prediction Result</h2>
+
+    <p class="result-text {{ result_class }}">{{ result }}</p>
+
+    <!-- 🔥 Images Side by Side -->
+    <div style="display: flex; justify-content: center; gap: 40px; margin-top: 20px;">
+
+        <div style="text-align: center;">
+            <h4>Original MRI</h4>
+            <img src="{{ url_for('static', filename=original_img) }}" width="300">
+        </div>
+
+        <div style="text-align: center;">
+            <h4>Grad-CAM++</h4>
+            <img src="{{ url_for('static', filename=gradcam_img) }}" width="300">
+        </div>
+
+    </div>
+
+    <br><br>
+    <a href="/home">⬅ Go Back</a>
+
+    <!-- Confidence -->
+    <div class="box">
+        <p class="confidence">
+            Likelihood of Disease: {{ disease_likelihood }}%
+        </p>
+    </div>
+
+    <!-- Risk Level -->
+    <div class="box">
+        <p class="
+            {% if risk == 'High' %}risk-high
+            {% elif risk == 'Medium' %}risk-medium
+            {% else %}risk-low
+            {% endif %}
+        ">
+            Risk Level:
+            {% if risk == 'High' %} 🔴 High
+            {% elif risk == 'Medium' %} 🟡 Medium
+            {% else %} 🟢 Low
+            {% endif %}
+        </p>
+    </div>
+
+    <!-- Explanation -->
+    <div class="box">
+        <p class="explanation">
+            <strong>Explanation:</strong> {{ message }}
+        </p>
+    </div>
+
+    <div class="box">
+        <p class="explanation">
+            <strong>Highlighted Location:</strong> {{ location_description }}
+        </p>
+    </div>
+
+    <!-- Clinical Insight -->
+    <div class="box">
+        <p class="insight">
+            <strong>Clinical Insight:</strong>
+            {% if result == "Disease" %}
+                The Grad-CAM++ heatmap highlights regions of interest which may correspond to potential pathological changes.
+            {% else %}
+                No significant pathological regions were highlighted by the model.
+            {% endif %}
+        </p>
+    </div>
+
+</body>
+</html>

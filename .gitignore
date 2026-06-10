@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.nii.gz
+dataset/
+
+static/uploads/
+static/gradcam/
+
+instance/
+*.db
+
+model.h5
+model.keras
+
+.vscode/git rm -r --cached .
